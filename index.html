@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>OBSCURA | Voice Call Group</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="stars-bg"></div>
+
+<nav class="navbar">
+    <div class="container nav-container">
+        <div class="logo-area">
+            <div class="logo-img" id="channelLogo">
+                <img src="assets/images/logo-obscura.png" alt="OBSCURA Logo" onerror="this.src='https://via.placeholder.com/52?text=O'">
+            </div>
+            <div class="logo-text">OBSCURA</div>
+        </div>
+        <div class="nav-links">
+            <a href="#" data-page="home" class="active">🏠 Beranda</a>
+            <a href="#" data-page="discussion">🎙️ Voice Call</a>
+            <a href="#" data-page="products">🛍️ Produk</a>
+            <a href="#" data-page="contact">📞 Kontak</a>
+            <button id="themeToggle" class="theme-btn">🌙</button>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- HALAMAN BERANDA -->
+    <div id="homePage" class="page-content active-page">
+        <div class="container">
+            <div class="hero-section">
+                <div class="hero-text">
+                    <div class="hero-badge">⚡ Physics • Astronomy • Space-Time</div>
+                    <h1>Menjelajah <span class="gradient-text">Alam Semesta</span></h1>
+                    <p>Membahas fisika, astronomi, dan konsep kosmos secara sederhana, visual, dan mendalam.</p>
+                    <div class="hero-stats">
+                        <div class="stat-card">🎓 600+ Materi</div>
+                        <div class="stat-card">🎙️ Voice Call</div>
+                        <div class="stat-card">💬 Diskusi</div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="assets/images/blackhole-illustration.webp" alt="Black Hole" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3011/3011272.png'">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN VOICE CALL -->
+    <div id="discussionPage" class="page-content">
+        <div class="container">
+            <div class="voice-container">
+                <!-- Header Call -->
+                <div class="call-header">
+                    <div class="call-title">
+                        <i class="fas fa-headset"></i>
+                        <span id="currentGroupNameDisplay">Pilih Materi & Buat Group</span>
+                        <span class="call-status" id="callStatusBadge">⚪ Tidak Aktif</span>
+                    </div>
+                    <button id="leaveCallBtn" class="btn-leave" style="display: none;">
+                        <i class="fas fa-phone-slash"></i> Tinggalkan
+                    </button>
+                </div>
+
+                <!-- Grid 2 Kolom: Peserta (kiri) + Chat (kanan) -->
+                <div class="call-grid">
+                    <!-- Kolom Kiri: Display Person -->
+                    <div class="participants-panel">
+                        <div class="panel-header">
+                            <i class="fas fa-users"></i> Peserta Diskusi
+                            <span id="participantCount" class="count-badge">0</span>
+                        </div>
+                        <div class="participants-grid" id="participantsGrid">
+                            <div class="empty-state">
+                                <i class="fas fa-microphone-slash"></i>
+                                <p>Belum ada peserta</p>
+                                <span>Pilih materi dan buat group call</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Chat -->
+                    <div class="chat-panel">
+                        <div class="panel-header">
+                            <i class="fas fa-comment-dots"></i> Chat Diskusi
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message system">
+                                <div class="msg-user">💬 Sistem</div>
+                                <div class="msg-text">Selamat datang! Pilih materi dan buat group call untuk mulai diskusi.</div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chatInput" placeholder="Tulis pertanyaan...">
+                            <button id="sendMsgBtn"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kontrol Bawah -->
+                <div class="control-panel">
+                    <div class="control-section">
+                        <label><i class="fas fa-book"></i> Pilih Materi</label>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchMateri" placeholder="Cari materi...">
+                        </div>
+                        <div class="materi-chips" id="materiChips"></div>
+                    </div>
+
+                    <div class="control-section">
+                        <label><i class="fas fa-users"></i> Group Call Aktif</label>
+                        <div class="groups-list" id="activeGroupsList">
+                            <div class="empty-groups">Belum ada group. Pilih materi dulu!</div>
+                        </div>
+                    </div>
+
+                    <div class="control-section actions">
+                        <button id="createSMLBtn" class="btn-sml"><i class="fas fa-users"></i> Buat SML (5 org)</button>
+                        <button id="createBDLBtn" class="btn-bdl" disabled><i class="fas fa-crown"></i> Buat BDL (Admin)</button>
+                        <div id="adminHint" class="admin-hint" style="display: none;">⭐ Mode Admin (klik logo 5x)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN PRODUK -->
+    <div id="productsPage" class="page-content">
+        <div class="container">
+            <div class="products-header">
+                <h2><i class="fas fa-tshirt"></i> Official Merchandise</h2>
+                <p>Tampil keren sambil mendukung channel sains favoritmu!</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-badge">Best Seller</div>
+                    <div class="product-img">👕</div>
+                    <h3>Cosmic Black Hole Hoodie</h3>
+                    <div class="price">Rp 349.000</div>
+                    <button class="btn-buy" data-name="Cosmic Black Hole Hoodie" data-price="349000"><i class="fas fa-cart-plus"></i> Beli</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge">New</div>
+                    <div class="product-img">👚</div>
+                    <h3>Event Horizon Tee</h3>
+                    <div class="price">Rp 189.000</div>
+                    <button class="btn-buy" data-name="Event Horizon Tee" data-price="189000"><i class="fas fa-cart-plus"></i> Beli</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge">Limited</div>
+                    <div class="product-img">🧢</div>
+                    <h3>Space-Time Snapback</h3>
+                    <div class="price">Rp 149.000</div>
+                    <button class="btn-buy" data-name="Space-Time Snapback" data-price="149000"><i class="fas fa-cart-plus"></i> Beli</button>
+                </div>
+            </div>
+            <div class="cart-container">
+                <div class="cart-header" onclick="toggleCart()">
+                    <span><i class="fas fa-shopping-cart"></i> Keranjang <span id="cartCount">(0)</span></span>
+                    <i class="fas fa-chevron-down" id="cartIcon"></i>
+                </div>
+                <div class="cart-body" id="cartBody">
+                    <div id="cartItems">Keranjang kosong</div>
+                    <div class="cart-total">Total: <span id="cartTotal">Rp 0</span></div>
+                    <button id="checkoutBtn" class="btn-checkout">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN KONTAK -->
+    <div id="contactPage" class="page-content">
+        <div class="container">
+            <div class="contact-card">
+                <h2><i class="fas fa-address-card"></i> Hubungi Kami</h2>
+                <div class="contact-grid">
+                    <div class="contact-item"><i class="fas fa-envelope"></i><h4>Email</h4><p>obscura@science.id</p></div>
+                    <div class="contact-item"><i class="fab fa-instagram"></i><h4>Instagram</h4><p>@obscura.cosmos</p></div>
+                    <div class="contact-item"><i class="fab fa-youtube"></i><h4>YouTube</h4><p>/Obscura</p></div>
+                    <div class="contact-item"><i class="fab fa-discord"></i><h4>Discord</h4><p>Komunitas</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Modal Edit Nama -->
+<div id="nameModal" class="modal">
+    <div class="modal-box">
+        <div class="modal-header"><h3><i class="fas fa-user"></i> Nama Anda</h3><span class="close-modal">&times;</span></div>
+        <div class="modal-body">
+            <input type="text" id="userNameInput" placeholder="Masukkan nama" class="modal-input">
+            <button id="saveNameBtn" class="modal-btn">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Checkout -->
+<div id="checkoutModal" class="modal">
+    <div class="modal-box">
+        <div class="modal-header"><h3>Checkout</h3><span class="close-modal">&times;</span></div>
+        <div class="modal-body">
+            <div id="checkoutSummary"></div>
+            <input type="text" id="custName" placeholder="Nama" class="modal-input">
+            <input type="email" id="custEmail" placeholder="Email" class="modal-input">
+            <input type="tel" id="custPhone" placeholder="No. WA" class="modal-input">
+            <textarea id="custAddress" placeholder="Alamat" rows="2" class="modal-input"></textarea>
+            <button id="confirmOrderBtn" class="modal-btn">Kirim Pesanan</button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 OBSCURA — Physics, Astronomy & Space Exploration</p>
+    </div>
+</footer>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
